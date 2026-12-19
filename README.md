@@ -1,58 +1,177 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# REST API Inventaris Laboratorium (Laravel Sanctum)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek implementasi REST API dan autentikasi berbasis token menggunakan **Laravel Sanctum** untuk manajemen data **Inventaris Laboratorium**.
 
-## About Laravel
+## Identitas Mahasiswa
+* **Nama:** Andra Aryo Tomo
+* **NIM:** 011250016
+* **Mata Kuliah:** Pemrograman Web Lanjutan (Pertemuan 10–11)
+* **Studi Kasus:** Inventaris Laboratorium (`inventories`)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Instalasi & Menjalankan Proyek
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Clone repository**
+   ```bash
+   git clone <url-repository-anda>
+   cd <nama-folder-project>
+   ```
+2. **Install dependency Composer**
+   ```bash
+   composer install
+   ```
+3. **Salin konfigurasi environment & generate key**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. **Konfigurasi database di `.env`, lalu jalankan migrasi & seeder**
+   ```bash
+   php artisan migrate --seed
+   ```
+5. **Jalankan server lokal**
+   ```bash
+   php artisan serve
+   ```
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Spesifikasi Endpoint API
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Base URL:** `http://127.0.0.1:8000`  
+**Header Wajib:** `Accept: application/json` (dan `Content-Type: application/json` untuk request dengan body JSON).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 1. Autentikasi (Sanctum)
 
-## Agentic Development
+| Method | Endpoint | Akses | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/register` | Public | Registrasi akun pengguna baru |
+| `POST` | `/api/login` | Public | Login dan mendapatkan Bearer Token |
+| `GET` | `/api/profile` | Protected | Melihat profil pengguna terautentikasi |
+| `POST` | `/api/logout` | Protected | Mencabut (revoke) token aktif saat ini |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 2. Inventaris Laboratorium (`/api/inventories`)
 
-```bash
-composer require laravel/boost --dev
+| Method | Endpoint | Akses | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/inventories` | Public | Mengambil seluruh daftar inventaris |
+| `GET` | `/api/inventories/{id}` | Public | Mengambil detail inventaris berdasarkan ID |
+| `POST` | `/api/inventories` | Protected | Menambahkan data inventaris baru |
+| `PUT` | `/api/inventories/{id}` | Protected | Memperbarui seluruh atribut inventaris |
+| `PATCH` | `/api/inventories/{id}` | Protected | Memperbarui sebagian atribut inventaris |
+| `DELETE` | `/api/inventories/{id}` | Protected | Menghapus data inventaris berdasarkan ID |
 
-php artisan boost:install
+---
+
+## Kontrak Data & Aturan Validasi
+
+| Field | Tipe Data | Aturan Validasi | Contoh Nilai |
+| :--- | :--- | :--- | :--- |
+| `name` | `string` | Wajib (`required`), maksimal 100 karakter | `"Mikroskop Binokuler"` |
+| `condition` | `string` | Wajib (`required`), nilai valid: `Baik`, `Rusak Ringan`, `Rusak Berat` | `"Baik"` |
+| `quantity` | `integer` | Wajib (`required`), bilangan bulat minimal `0` | `10` |
+
+> Pada endpoint `PATCH /api/inventories/{id}`, field bersifat opsional (`sometimes|required`) sehingga client dapat mengirim hanya atribut yang diubah.
+
+---
+
+## Contoh Request & Response
+
+### POST `/api/register` (201 Created)
+**Request Body:**
+```json
+{
+  "name": "Andra Aryo Tomo",
+  "email": "andra@example.com",
+  "password": "password_dummy_123"
+}
+```
+**Response:**
+```json
+{
+  "message": "Registrasi berhasil",
+  "data": {
+    "id": 1,
+    "name": "Andra Aryo Tomo",
+    "email": "andra@example.com"
+  }
+}
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### POST `/api/login` (200 OK)
+**Request Body:**
+```json
+{
+  "email": "andra@example.com",
+  "password": "password_dummy_123"
+}
+```
+**Response:**
+```json
+{
+  "message": "Login berhasil",
+  "token_type": "Bearer",
+  "access_token": "<REDACTED_TOKEN>"
+}
+```
 
-## Contributing
+### POST `/api/inventories` (201 Created)
+**Header:** `Authorization: Bearer <REDACTED_TOKEN>`  
+**Request Body:**
+```json
+{
+  "name": "Spektrofotometer UV-Vis",
+  "condition": "Baik",
+  "quantity": 3
+}
+```
+**Response:**
+```json
+{
+  "data": {
+    "id": 6,
+    "name": "Spektrofotometer UV-Vis",
+    "condition": "Baik",
+    "quantity": 3,
+    "created_at": "2026-12-14T08:00:00.000000Z",
+    "updated_at": "2026-12-14T08:00:00.000000Z"
+  }
+}
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Respons Galat (Error Handling)
+* **`401 Unauthenticated`:** Token tidak dikirim, salah, atau sudah di-revoke setelah logout.
+* **`404 Not Found`:** ID inventaris tidak ditemukan di database.
+* **`422 Unprocessable Content`:** Input tidak lolos aturan validasi (contoh: `condition` di luar pilihan yang diizinkan atau `quantity` bernilai negatif).
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Matriks Skenario Pengujian Postman (18 Skenario Wajib)
 
-## Security Vulnerabilities
+| No | Skenario Pengujian | Method & Endpoint | Expected Status |
+| :--- | :--- | :--- | :---: |
+| 1 | Registrasi berhasil | `POST /api/register` | `201` |
+| 2 | Registrasi email duplikat | `POST /api/register` | `422` |
+| 3 | Login berhasil | `POST /api/login` | `200` |
+| 4 | Login dengan password salah | `POST /api/login` | `401` |
+| 5 | Menampilkan seluruh data | `GET /api/inventories` | `200` |
+| 6 | Menampilkan detail data | `GET /api/inventories/1` | `200` |
+| 7 | Menambahkan data tanpa token | `POST /api/inventories` | `401` |
+| 8 | Menambahkan data dengan token | `POST /api/inventories` | `201` |
+| 9 | Menambahkan data tidak valid dengan token | `POST /api/inventories` | `422` |
+| 10 | Memperbarui seluruh data dengan token | `PUT /api/inventories/6` | `200` |
+| 11 | Memperbarui sebagian data dengan token | `PATCH /api/inventories/6` | `200` |
+| 12 | Mengakses ID yang tidak tersedia | `GET /api/inventories/999` | `404` |
+| 13 | Menghapus data dengan token | `DELETE /api/inventories/6` | `204` |
+| 14 | Mengakses data yang telah dihapus | `GET /api/inventories/6` | `404` |
+| 15 | Mengakses profile dengan token valid | `GET /api/profile` | `200` |
+| 16 | Mengakses profile dengan token palsu | `GET /api/profile` | `401` |
+| 17 | Logout | `POST /api/logout` | `200` |
+| 18 | Mengakses profile menggunakan token setelah logout | `GET /api/profile` | `401` |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Struktur Lampiran Repository
+* `postman/Inventaris_Laboratorium_API.postman_collection.json` — Hasil export Postman Collection v2.1.
+* `screenshots/` — Bukti tangkapan layar seluruh 18 skenario pengujian Postman.

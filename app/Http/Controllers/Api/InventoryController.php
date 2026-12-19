@@ -3,47 +3,42 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\InventoryRequest;
+use App\Http\Resources\InventoryResource;
+use App\Models\Inventory;
 
 class InventoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return InventoryResource::collection(Inventory::all());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function show(Inventory $inventory)
     {
-        //
+        return new InventoryResource($inventory);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function store(InventoryRequest $request)
     {
-        //
+        $inventory = Inventory::create($request->validated());
+
+        return (new InventoryResource($inventory))
+            ->response()
+            ->setStatusCode(201);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(InventoryRequest $request, Inventory $inventory)
     {
-        //
+        $inventory->update($request->validated());
+
+        return new InventoryResource($inventory);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function destroy(Inventory $inventory)
     {
-        //
+        $inventory->delete();
+
+        return response()->noContent();
     }
 }

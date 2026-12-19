@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/inventories"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "",
+      "condition": "Hancur Total",
+      "quantity": -3
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{access_token}}"
+order: 5000

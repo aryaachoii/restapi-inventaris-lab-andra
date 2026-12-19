@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base_url}}/api/profile"
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{access_token}}"
+order: 8000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/api/inventories"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Hotplate Magnetic Stirrer",
+      "condition": "Baik",
+      "quantity": 5
+    }
+order: 3000

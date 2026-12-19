@@ -1,0 +1,14 @@
+$kind: collection
+description: Collection pengujian 18 skenario wajib REST API Inventaris Laboratorium & Laravel Sanctum.
+variables:
+  - key: base_url
+    value: http://127.0.0.1:8000
+    disabled: false
+    secret: false
+  - key: access_token
+    value: ""
+    disabled: false
+    secret: false
+  - key: auth_secret_108k
+    secret: true
+    disabled: false

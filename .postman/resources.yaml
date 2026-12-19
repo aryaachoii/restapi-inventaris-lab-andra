@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 937bd388-16b4-432a-8ec9-fe4d1fc6b9ce
+
+cloudResources:
+  collections:
+    ../postman/collections/Inventaris Laboratorium REST API - Andra Aryo Tomo: 1d1955a2-408f-4809-8c55-925831673f2b
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

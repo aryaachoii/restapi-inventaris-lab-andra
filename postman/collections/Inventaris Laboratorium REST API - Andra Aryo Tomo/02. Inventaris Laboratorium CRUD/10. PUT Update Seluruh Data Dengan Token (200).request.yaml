@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/inventories/6"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Hotplate Magnetic Stirrer Digital",
+      "condition": "Rusak Ringan",
+      "quantity": 4
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{access_token}}"
+order: 6000
